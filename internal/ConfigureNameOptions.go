@@ -7,27 +7,27 @@ package internal
 import "github.com/go-netcore/core"
 
 type ConfigureNamedOptions[T any] struct {
-	_name		string
-	_value		T
-	_action		core.A1[T]
+	_name   string
+	_action core.A1[T]
 }
 
 func (t *ConfigureNamedOptions[T]) Ctor() {}
 
-func (t *ConfigureNamedOptions[T]) CtorDefault(action func(T)) {
-	t._value = core.New[T]()
-	t._name = core.TypeOf[T]().FullName()
-	t._action = action
-	action(t._value)
+func NewConfigureNamedOptions[T any](name string, action core.A1[T]) *ConfigureNamedOptions[T] {
+	if action == nil {
+		panic("the options configuration action cannot be nil")
+	}
+	return &ConfigureNamedOptions[T]{_name: name, _action: action}
 }
 
-func (t *ConfigureNamedOptions[T]) CtorName(name string, action func(T)) {
-	t._value = core.New[T]()
+func (t *ConfigureNamedOptions[T]) CtorName(name string, action core.A1[T]) {
+	if action == nil {
+		panic("the options configuration action cannot be nil")
+	}
 	t._name = name
 	t._action = action
-	action(t._value)
 }
 
-func (t *ConfigureNamedOptions[T]) Value() T { return t._value }
-
 func (t *ConfigureNamedOptions[T]) Name() string { return t._name }
+
+func (t *ConfigureNamedOptions[T]) Action() core.A1[T] { return t._action }

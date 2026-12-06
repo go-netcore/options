@@ -2,18 +2,18 @@ package options
 
 import (
 	"fmt"
+
 	"github.com/go-netcore/core"
 	"github.com/go-netcore/ginject"
 )
 
 func ExampleConfigure() {
 	type SomeOptions struct {
-		Name	string
-		Age		int
+		Name string
+		Age  int
 	}
 
-	var services *ginject.ServiceCollection = &ginject.ServiceCollection{}
-	services.Ctor()
+	services := core.New[*ginject.ServiceCollection]()
 
 	Configure(func(t *SomeOptions) {
 		t.Name = "John"
@@ -25,7 +25,9 @@ func ExampleConfigure() {
 	options, ok := ginject.GetService[IOptions[*SomeOptions]](provider)
 
 	if ok {
-		// output: "John is 25 years old"
-		fmt.Printf(" %s is %d years old", options.Value().Name, options.Value().Age)
+		value := options.Value()
+		fmt.Printf("%s is %d years old\n", value.Name, value.Age)
 	}
+	// Output:
+	// John is 25 years old
 }
