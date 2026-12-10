@@ -18,8 +18,8 @@
 ## 使用要求
 
 - Go 1.21 或更高版本。
-- `github.com/go-netcore/core v1.0.2` 或兼容版本。
-- `github.com/go-netcore/ginject v1.0.1` 或兼容版本。
+- `github.com/go-netcore/core v1.0.3` 或兼容版本。
+- `github.com/go-netcore/ginject v1.0.2` 或兼容版本。
 
 ## 安装
 

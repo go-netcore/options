@@ -18,8 +18,8 @@ The module implements `IOptions[T]`, `IOptionsMonitor[T]`, named options, change
 ## Requirements
 
 - Go 1.21 or later.
-- `github.com/go-netcore/core v1.0.2` or a compatible version.
-- `github.com/go-netcore/ginject v1.0.1` or a compatible version.
+- `github.com/go-netcore/core v1.0.3` or a compatible version.
+- `github.com/go-netcore/ginject v1.0.2` or a compatible version.
 
 ## Installation
 
